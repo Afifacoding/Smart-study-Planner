@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <button class="close-btn" id="closeSidebar" type="button">✕</button>
+
+    <div class="brand">Study Planner</div>
+
+    <nav>
+      <a id="navDashboard" class="active">Dashboard</a>
+      <a id="navFocusTimer">Focus Timer</a>
+      <a id="navCalendar">Calendar </a>
+      <a id="navActivities">Activities</a>
+      <a id="navLeaderboard">🏆 Leaderboard</a>
+      <a id="navTimetable">🗓️ Time Table</a>
+      <a id="navFlashcards">Flashcards</a>
+      <a href="http://127.0.0.1:5002/">Recorded Lectures</a>
+      <a id="navStudentProfile">👤 Student Profile</a>
+
+
+
+    </nav>
+
+    <button class="primary-btn" type="button">+ Add New</button>
+
+    <div class="sidebar-footer">
+      <label class="toggle">
+        <span>Dark Mode</span>
+        <input type="checkbox" onclick="toggleTheme()">
+      </label>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" type="button">☰</button>
+
+      <div class="datetime">
+        <h2 id="time"></h2>
+        <p id="date"></p>
+      </div>
+    </header>
+
+    <!-- INLINE ADD TASK FORM -->
+    <!-- DASHBOARD GRID -->
+<section id="dashboardSection" class="dashboard">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div>
+      <p class="muted">0 tasks due today.</p>
+      <h1 id="greeting"></h1>
+    </div>
+
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric-card">
+      <p>Pending Tasks</p>
+      <h3>0</h3>
+      <span>Last 7 days</span>
+    </div>
+    <div class="metric-card">
+      <p>Overdue Tasks</p>
+      <h3>0</h3>
+      <span>Last 7 days</span>
+    </div>
+    <div class="metric-card">
+      <p>Tasks Completed</p>
+      <h3>0</h3>
+      <span>Last 7 days</span>
+    </div>
+    <div class="metric-card">
+      <p>Your Streak</p>
+      <h3>0</h3>
+      <span>Last 7 days</span>
+    </div>
+  </div>
+
+  <!-- WORK GRID -->
+  <div class="work-grid">
+    <div class="work-card">Classes</div>
+    <div class="work-card">Tasks</div>
+    <div class="work-card">Exams</div>
+  </div>
+
+
+  <!-- STRATEGY UPLOAD -->
+  <div class="strategy-upload">
+    <div class="upload-card">
+      <div class="upload-icon">📄</div>
+      <h3>Upload your schedule</h3>
+      <p>Get a smarter, personalized study plan</p>
+
+      <label class="upload-btn">
+        Select file
+        <input type="file" id="scheduleUpload" hidden />
+      </label>
+
+      <span class="file-hint">PDF, JPG, PNG supported</span>
+    </div>
+  </div>
+</section>
+
+    <!-- FLASHCARDS SECTION -->
+<section id="flashcardsSection" class="hidden">
+  <h1 style="margin-bottom:16px;">📚 Flashcards</h1>
+
+  <iframe
+  class="flashcards-frame"
+  src="https://afifacoding.github.io/flashcards/">
+  </iframe>
+</section>
+<!-- FOCUS TIMER SECTION -->
+<section id="focusTimerSection" class="hidden">
+  <h1 style="margin-bottom:20px;">⏱️ Focus Timer</h1>
+
+  <div class="timer-presets">
+  <button data-minutes="10">10 min</button>
+  <button data-minutes="25" class="active">25 min</button>
+  <button data-minutes="60">1 hour</button>
+</div>
+
+  <div class="focus-timer-page">
+    <div class="focus-timer-box">
+  <div class="circle" id="timer">25:00</div>
+
+  <div class="timer-controls">
+    <button id="startBtn">Start</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+</div>
+
+    <p class="muted" style="margin-top:12px;">
+    </p>
+  </div>
+</section>
+<!-- ACTIVITIES SECTION -->
+<section id="activitiesSection" class="hidden">
+
+  <h1 style="margin-bottom:20px;">🎉 Break Activities</h1>
+  <p class="muted" style="margin-bottom:24px;">
+    Take a short break. Refresh your mind 🌱
+  </p>
+
+  <div class="activities-grid">
+
+    <div class="activity-card">
+      🧘
+      <h3>2-Minute Breathing</h3>
+      <p>Relax your mind and reduce stress</p>
+      <button onclick="startBreathing()">Start</button>
+    </div>
+
+    <div class="activity-card">
+      🎵
+      <h3>Music Break</h3>
+      <p>Listen to calming music</p>
+      <button onclick="openMusic()">Open</button>
+    </div>
+
+    <div class="activity-card">
+      🚶
+      <h3>Movement Break</h3>
+      <p>Stretch or walk for 3 minutes</p>
+      <button onclick="startMovement()">Start</button>
+    </div>
+
+    <div class="activity-card">
+      😂
+      <h3>Fun Fact</h3>
+      <p>Boost your mood instantly</p>
+      <button onclick="showFunFact()">Show</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CALENDAR SECTION -->
+<section id="calendarSection" class="hidden">
+  <h1 style="margin-bottom:20px;">📅 Academic Calendar 2026</h1>
+
+  <div class="calendar-controls">
+    <button id="prevMonth">◀</button>
+    <h2 id="calendarTitle"></h2>
+    <button id="nextMonth">▶</button>
+  </div>
+
+  <div class="calendar-weekdays">
+    <div>Sun</div>
+    <div>Mon</div>
+    <div>Tue</div>
+    <div>Wed</div>
+    <div>Thu</div>
+    <div>Fri</div>
+    <div>Sat</div>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <div class="calendar-legend">
+  <span><i class="dot cie"></i> CIE</span>
+  <span><i class="dot sem"></i> Semester Exam</span>
+  <span><i class="dot holiday"></i> Holiday</span>
+</div>
+</section>
+<!-- STUDENT PROFILE SECTION -->
+<section id="studentProfileSection" class="hidden">
+  <h1 style="margin-bottom:16px;">👤 Student Profile</h1>
+
+  <iframe
+    class="embed-frame"
+    src="https://afifacoding.github.io/student-id/">
+  </iframe>
+</section>
+<!-- LEADERBOARD SECTION -->
+<section id="leaderboardSection" class="hidden">
+  <h1 style="margin-bottom:16px;">🏆 Leaderboard</h1>
+
+  <iframe
+    class="embed-frame"
+    src="https://afifacoding.github.io/leader-board/">
+  </iframe>
+</section>
+<section id="timetableSection" class="hidden">
+  <h1 style="margin-bottom:16px;">🗓️ Common Time Table</h1>
+
+  <iframe
+    class="embed-frame"
+    src="https://afifacoding.github.io/default-time-table/">
+  </iframe>
+</section>
+
+<!-- AI CHATBOT SECTION -->
+<section id="aiChatSection" class="hidden ai-chat-section">
+  <iframe
+    src="https://afifacoding.github.io/chat-bot/"
+    class="ai-chat-iframe"
+    loading="lazy">
+  </iframe>
+</section>
+
+<!-- FLOATING AI BUTTON -->
+<div id="aiChatButton" class="ai-chat-button">
+  🤖
+</div>
+
+  </main>
+
+  <div class="overlay hidden" id="overlay"></div>
+
+
+  
+
+  <div id="uploadStatus" class="upload-status hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
